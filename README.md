@@ -65,7 +65,7 @@ The **Home page** displays the complete modular prompt system (Meta + Phase-spec
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/YOUR-USERNAME/IPGuardian-AI.git
+git clone https://github.com/jrq3rq/IPGuardian-AI.git
 cd IPGuardian-AI
 
 ```
