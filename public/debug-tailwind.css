@@ -1,0 +1,33 @@
+/* Smooth animations */
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s infinite;
+}
+
+/* Glass effect fallback + better readability */
+
+.backdrop-blur-xl {
+  backdrop-filter: blur(20px);
+}
+
+/* Hover glow on cards */
+
+.group:hover {
+  transform: translateY(-4px);
+}
+
+/* Make text more readable on dark bg */
+
+.text-gray-300 {
+  color: #d1d5db;
+}

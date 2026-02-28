@@ -1,0 +1,52 @@
+.message-bubble {
+  max-width: 80%;
+  padding: 1rem 1.5rem;
+  border-radius: 1.25rem;
+  margin-bottom: 1rem;
+  position: relative; /* Crucial for absolute positioning */
+}
+
+.user-message {
+  align-self: flex-end;
+  background: #38bdf8;
+  color: #0f172a;
+  border-bottom-right-radius: 0.25rem;
+}
+
+.ai-message {
+  align-self: flex-start;
+  background: #1f2937;
+  color: #e2e8f0;
+  border-bottom-left-radius: 0.25rem;
+}
+
+/* Copy button - hidden by default, appears on hover for AI only */
+.copy-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s;
+  pointer-events: none; /* Prevents accidental clicks when hidden */
+}
+
+.ai-message:hover .copy-button {
+  opacity: 0.9;
+  pointer-events: auto; /* Enable clicks when visible */
+}
+
+.copy-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  opacity: 1;
+}
+
+.copy-button:active {
+  transform: scale(0.96);
+}

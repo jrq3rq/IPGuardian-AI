@@ -103,60 +103,59 @@ Open [http://localhost:5173](https://www.google.com/search?q=http://localhost:51
 
 ```text
 IPGuardian-AI/
-├── public/                           # unchanged — good
-│   ├── favicon.ico
-│   ├── index.html
-│   ├── manifest.json               # optional, keep if you want PWA
-│   └── images/
-│       ├── logo.png
-│       ├── logo192.png
-│       └── ip-bg.jpg               # optional
-├── src/                              # main changes here
-│   ├── assets/                     # ← Vite default folder (optional – move images here instead of public/images if you want Vite to optimize them)
-│   │   └── ip-bg.jpg
-│   ├── components/
-│   │   ├── ChatWindow.jsx          # ← prefer .jsx extension (Vite convention)
-│   │   ├── MessageBubble.jsx
-│   │   ├── InputForm.jsx
-│   │   ├── Header.jsx
-│   │   ├── Footer.jsx
-│   │   ├── ErrorDisplay.jsx
-│   │   ├── PromptDisplay.jsx
-│   │   └── Sidebar.jsx             # optional
-│   ├── context/
-│   │   ├── ChatContext.jsx
-│   │   └── PromptContext.jsx
-│   ├── hooks/
-│   │   ├── useChat.js              # ← .js is fine, but .jsx is also ok for consistency
-│   │   ├── useLocalStorage.js
-│   │   └── useApi.js
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── Chat.jsx
-│   │   └── About.jsx
-│   ├── services/
-│   │   └── apiService.js
-│   ├── styles/                     # good, but most people now prefer component-level CSS modules or Tailwind
-│   │   ├── App.css
-│   │   ├── ChatWindow.css
-│   │   ├── InputForm.css
-│   │   ├── Home.css
-│   │   └── index.css               # ← usually the global file (imports Tailwind if used)
-│   ├── utils/
-│   │   ├── formatMessage.js
-│   │   └── validatePrompt.js
-│   ├── App.jsx                     # ← Vite uses .jsx by default (not .js)
-│   ├── main.jsx                    # ← Vite entry point (not index.js)
-│   └── index.css                   # ← global resets (often imported in main.jsx)
-├── .env                            # unchanged — use VITE_ prefix
-├── .env.example                    # ← add this (good practice: template for others)
-├── .gitignore                      # unchanged
-├── package.json                    # unchanged
-├── tailwind.config.js              # only if using Tailwind
-├── postcss.config.js               # ← add this if using Tailwind or PostCSS plugins
-├── vite.config.js                  # unchanged — very important for Vite
-└── README.md                       # unchanged
-
+├── public/                           # Static files served directly (no processing)
+│   ├── favicon.ico                   # Browser tab icon
+│   ├── index.html                    # Main HTML template with <div id="root"></div>
+│   ├── manifest.json                 # PWA metadata (app name, icons, install behavior)
+│   └── images/                       # Unprocessed static images (Vite serves as-is)
+│       ├── logo.png                  # Main app logo (512×512 for PWA)
+│       ├── logo192.png               # Smaller PWA icon (192×192)
+│       └── ip-bg.jpg                 # Optional background image
+├── src/                              # All source code
+│   ├── assets/                       # Vite-optimized assets (images get hashed & optimized)
+│   │   └── ip-bg.jpg                 # Example optimized background
+│   ├── components/                   # Reusable UI pieces (building blocks)
+│   │   ├── ChatWindow.jsx            # Scrollable message list container
+│   │   ├── MessageBubble.jsx         # Single user/AI message UI
+│   │   ├── InputForm.jsx             # Text input + send button + loading spinner
+│   │   ├── Header.jsx                # Top navigation bar / branding
+│   │   ├── Footer.jsx                # Bottom disclaimer & credits
+│   │   ├── ErrorDisplay.jsx          # Reusable error alerts/toasts
+│   │   ├── PromptDisplay.jsx         # Renders individual prompt blocks (for Home page)
+│   │   └── Sidebar.jsx               # Optional left/right navigation panel
+│   ├── context/                      # Global state providers (React Context)
+│   │   ├── ChatContext.jsx           # Manages messages, loading, API key, history
+│   │   └── PromptContext.jsx         # Manages prompt data/display state (if dynamic)
+│   ├── hooks/                        # Custom reusable hooks
+│   │   ├── useChat.js                # Core chat logic: send message, stream response, errors
+│   │   ├── useLocalStorage.js        # Persist chat history / settings in browser
+│   │   └── useApi.js                 # Abstracts API calls, retries, auth header
+│   ├── pages/                        # Route-level page components
+│   │   ├── Home.jsx                  # Landing page: welcome + prompt showcase
+│   │   ├── Chat.jsx                  # Main chatbot interface
+│   │   └── About.jsx                 # Info, disclaimers, usage guide
+│   ├── services/                     # Non-UI business logic
+│   │   └── apiService.js             # Grok API wrapper (fetch, headers, error handling)
+│   ├── styles/                       # All CSS (global + component-specific)
+│   │   ├── App.css                   # App-wide overrides (if needed)
+│   │   ├── ChatWindow.css            # Chat scroll area, bubbles styling
+│   │   ├── InputForm.css             # Input field + button look
+│   │   ├── Home.css                  # Landing page layout tweaks
+│   │   └── index.css                 # Global resets + Tailwind directives (@tailwind base; etc.)
+│   ├── utils/                        # Pure helper functions
+│   │   ├── formatMessage.js          # Process Grok markdown → safe HTML
+│   │   └── validatePrompt.js         # Basic prompt sanity checks
+│   ├── App.jsx                       # Root layout + React Router setup
+│   ├── main.jsx                      # Vite entry point (renders App)
+│   └── index.css                     # Usually same as global CSS (sometimes merged)
+├── .env                              # Your secrets (never commit!)
+├── .env.example                      # Template for others (shows required vars)
+├── .gitignore                        # Ignores node_modules, dist, .env, etc.
+├── package.json                      # Dependencies & scripts
+├── postcss.config.js                 # Required for Tailwind + PostCSS plugins
+├── tailwind.config.js                # Tailwind config (content paths, custom theme)
+├── vite.config.js                    # Vite build/dev config (plugins, proxy, etc.)
+└── README.md                         # This file — project docs
 ```
 
 ---

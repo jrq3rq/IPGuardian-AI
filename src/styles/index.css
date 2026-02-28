@@ -1,0 +1,34 @@
+.accordion-content {
+  padding: 1.5rem 1.5rem 2rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 0 0 0.75rem 0.75rem;
+}
+
+/* Style markdown output inside accordion */
+.accordion-content :global(p) {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.accordion-content :global(code) {
+  background: #1f2937;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.3rem;
+  color: #f87171;
+}
+
+.accordion-content :global(pre) {
+  background: #111827;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.accordion-content :global(pre code) {
+  background: none;
+  padding: 0;
+  color: inherit;
+}

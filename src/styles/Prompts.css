@@ -1,0 +1,203 @@
+/* Prompts page - consolidated & improved styles */
+
+/* Page wrapper */
+.prompts-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e1a 0%, #1a0f2e 100%);
+  color: #e2e8f0;
+  padding: 4rem 1.5rem 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header area */
+.prompts-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  max-width: 900px;
+}
+
+.prompts-header h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #38bdf8, #7dd3fc, #a5b4fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+}
+
+.prompts-header p {
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  opacity: 0.9;
+}
+
+/* Accordion list container */
+.prompts-list {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Single accordion item */
+.prompt-accordion {
+  margin-bottom: 1.25rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  transition: all 0.3s ease;
+}
+
+.prompt-accordion.open {
+  border-color: #38bdf8;
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+}
+
+/* Toggle button */
+.accordion-toggle {
+  width: 100%;
+  padding: 1.5rem 2rem;
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+}
+
+.accordion-toggle:hover {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.toggle-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toggle-icon {
+  font-size: 2rem;
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+.copy-prompt-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  padding: 0.4rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.copy-prompt-btn:hover {
+  background: rgba(56, 189, 248, 0.25);
+  color: #38bdf8;
+}
+
+/* Content wrapper (smooth open/close animation) */
+.accordion-content-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.prompt-accordion.open .accordion-content-wrapper {
+  max-height: 5000px; /* Enough for longest prompt */
+}
+
+/* Content area */
+.accordion-content {
+  padding: 0 2rem 2rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 0 0 0.75rem 0.75rem;
+}
+
+/* Improved prompt text formatting */
+.accordion-content p {
+  font-size: 1.12rem;
+  line-height: 1.9;
+  margin-bottom: 1.4rem;
+  color: #d1d5db;
+}
+
+.accordion-content ul,
+.accordion-content ol {
+  margin: 1rem 0 1rem 1.5rem;
+  padding-left: 1rem;
+}
+
+.accordion-content li {
+  margin-bottom: 0.75rem;
+}
+
+.accordion-content strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.accordion-content em {
+  color: #94a3b8;
+}
+
+/* Code & pre formatting */
+.accordion-content code {
+  background: #1f2937;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.4rem;
+  color: #f472b6;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.98rem;
+}
+
+.accordion-content pre {
+  background: #111827;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.accordion-content pre code {
+  background: none;
+  padding: 0;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .prompts-page {
+    padding: 2rem 1rem;
+  }
+
+  .prompts-header h1 {
+    font-size: 2.8rem;
+  }
+
+  .accordion-toggle {
+    font-size: 1.2rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .accordion-content {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .accordion-content p {
+    font-size: 1.05rem;
+  }
+}
